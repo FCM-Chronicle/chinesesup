@@ -11,21 +11,21 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-red-50 to-yellow-50 p-8">
+<body class="min-h-screen bg-gradient-to-br from-red-50 to-yellow-50 p-4 sm:p-8">
     <div class="max-w-4xl mx-auto">
-        <h1 class="text-4xl font-bold text-center mb-2 text-red-700">中文听力练习</h1>
-        <p class="text-center text-gray-600 mb-8">중국어 듣기 연습</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-center mb-2 text-red-700">中文听力练习</h1>
+        <p class="text-center text-gray-600 mb-6 sm:mb-8">중국어 듣기 연습</p>
 
-        <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
-            <div class="mb-6">
-                <label class="block text-gray-700 font-semibold mb-2">문장 간격 (초):</label>
+        <div class="bg-white rounded-lg shadow-lg p-4 sm:p-8 mb-4 sm:mb-6">
+            <div class="mb-4 sm:mb-6">
+                <label class="block text-gray-700 font-semibold mb-2 text-sm sm:text-base">문장 간격 (초):</label>
                 <input type="number" id="intervalInput" min="1" max="60" value="15" 
-                    class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 text-lg focus:border-red-500 focus:outline-none disabled:bg-gray-100">
+                    class="w-full border-2 border-gray-300 rounded-lg px-3 sm:px-4 py-2 text-base sm:text-lg focus:border-red-500 focus:outline-none disabled:bg-gray-100">
             </div>
 
-            <div class="flex gap-4 mb-6">
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 mb-4 sm:mb-6">
                 <button id="startBtn" 
-                    class="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition">
+                    class="w-full sm:flex-1 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-semibold py-3 px-4 sm:px-6 rounded-lg flex items-center justify-center gap-2 transition text-sm sm:text-base">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -33,15 +33,15 @@
                     듣기 시작 (전체 16문장)
                 </button>
                 <button id="stopBtn" style="display: none;"
-                    class="flex-1 bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                    class="w-full sm:flex-1 bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-4 sm:px-6 rounded-lg transition text-sm sm:text-base">
                     듣기 멈추기
                 </button>
                 <button id="practiceBtn"
-                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                    class="w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 sm:px-6 rounded-lg transition text-sm sm:text-base">
                     연습하기
                 </button>
                 <button id="resetBtn"
-                    class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition">
+                    class="w-full sm:w-auto bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-4 sm:px-6 rounded-lg flex items-center justify-center gap-2 transition text-sm sm:text-base">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
                     </svg>
@@ -50,21 +50,21 @@
             </div>
 
             <div id="submitArea" style="display: none;" class="text-center">
-                <p class="text-lg text-gray-600 mb-4">듣기가 끝났나요?</p>
-                <button id="submitBtn" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg transition">
+                <p class="text-base sm:text-lg text-gray-600 mb-4">듣기가 끝났나요?</p>
+                <button id="submitBtn" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 sm:px-8 rounded-lg transition text-sm sm:text-base">
                     제출
                 </button>
             </div>
 
-            <div id="answerArea" style="display: none;" class="bg-blue-50 rounded-lg p-6">
-                <h3 class="text-2xl font-semibold text-blue-800 mb-6 text-center">정답 (읽은 순서)</h3>
+            <div id="answerArea" style="display: none;" class="bg-blue-50 rounded-lg p-4 sm:p-6">
+                <h3 class="text-xl sm:text-2xl font-semibold text-blue-800 mb-4 sm:mb-6 text-center">정답 (읽은 순서)</h3>
                 <div id="answerList" class="space-y-3"></div>
             </div>
         </div>
 
-        <div id="practiceArea" style="display: none;" class="bg-white rounded-lg shadow-lg p-8">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">전체 문장 목록</h2>
-            <div id="sentenceList" class="grid grid-cols-2 gap-4"></div>
+        <div id="practiceArea" style="display: none;" class="bg-white rounded-lg shadow-lg p-4 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">전체 문장 목록</h2>
+            <div id="sentenceList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
         </div>
     </div>
 
@@ -109,16 +109,22 @@
             document.getElementById('submitArea').style.display = 'none';
 
             const shuffled = sentences
-                .map((item, index) => ({ ...item, originalIndex: index }))
-                .sort(() => Math.random() - 0.5);
+                .map(function(item, index) {
+                    return Object.assign({}, item, { originalIndex: index });
+                })
+                .sort(function() {
+                    return Math.random() - 0.5;
+                });
 
-            currentSequence = shuffled.map(item => item.originalIndex);
+            currentSequence = shuffled.map(function(item) {
+                return item.originalIndex;
+            });
 
-            shuffled.forEach((item, idx) => {
-                const timeout = setTimeout(() => {
+            shuffled.forEach(function(item, idx) {
+                const timeout = setTimeout(function() {
                     speak(item.speak);
                     if (idx === shuffled.length - 1) {
-                        setTimeout(() => {
+                        setTimeout(function() {
                             document.getElementById('submitArea').style.display = 'block';
                         }, 3000);
                     }
@@ -128,7 +134,9 @@
         }
 
         function stopPlaying() {
-            timeouts.forEach(timeout => clearTimeout(timeout));
+            timeouts.forEach(function(timeout) {
+                clearTimeout(timeout);
+            });
             timeouts = [];
             window.speechSynthesis.cancel();
             isPlaying = false;
@@ -145,24 +153,23 @@
             const answerList = document.getElementById('answerList');
             answerList.innerHTML = '';
 
-            currentSequence.forEach((sentenceIndex, index) => {
+            currentSequence.forEach(function(sentenceIndex, index) {
                 const div = document.createElement('div');
-                div.className = 'bg-white rounded-lg p-5 shadow';
-                div.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <div class="flex-1">
-                            <div class="text-gray-500 text-sm mb-1">${index + 1}번째</div>
-                            <div class="text-2xl font-medium">${sentences[sentenceIndex].display}</div>
-                        </div>
-                        <button onclick="speak('${sentences[sentenceIndex].speak}')" 
-                            class="ml-4 text-red-600 hover:text-red-700 p-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                            </svg>
-                        </button>
-                    </div>
-                `;
+                div.className = 'bg-white rounded-lg p-4 sm:p-5 shadow';
+                const sentence = sentences[sentenceIndex];
+                const speakText = sentence.speak.replace(/'/g, "\\'");
+                div.innerHTML = '<div class="flex items-center justify-between">' +
+                    '<div class="flex-1 min-w-0 pr-2">' +
+                    '<div class="text-gray-500 text-xs sm:text-sm mb-1">' + (index + 1) + '번째</div>' +
+                    '<div class="text-lg sm:text-2xl font-medium break-words">' + sentence.display + '</div>' +
+                    '</div>' +
+                    '<button onclick="speak(\'' + speakText + '\')" class="flex-shrink-0 ml-2 sm:ml-4 text-red-600 hover:text-red-700 p-2">' +
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="sm:w-6 sm:h-6">' +
+                    '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+                    '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+                    '</svg>' +
+                    '</button>' +
+                    '</div>';
                 answerList.appendChild(div);
             });
         }
@@ -185,22 +192,19 @@
                 const sentenceList = document.getElementById('sentenceList');
                 sentenceList.innerHTML = '';
                 
-                sentences.forEach((sentence, index) => {
+                sentences.forEach(function(sentence, index) {
                     const div = document.createElement('div');
-                    div.className = 'border-2 border-gray-200 rounded-lg p-4 hover:border-red-300 transition';
-                    div.innerHTML = `
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-sm font-semibold text-gray-500">#${index + 1}</span>
-                            <button onclick="speak('${sentence.speak}')" 
-                                class="text-red-600 hover:text-red-700 flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="text-lg">${sentence.display}</div>
-                    `;
+                    div.className = 'border-2 border-gray-200 rounded-lg p-3 sm:p-4 hover:border-red-300 transition';
+                    div.innerHTML = '<div class="flex items-center justify-between mb-2">' +
+                        '<span class="text-xs sm:text-sm font-semibold text-gray-500">#' + (index + 1) + '</span>' +
+                        '<button onclick="speak(\'' + sentence.speak + '\')" class="text-red-600 hover:text-red-700 flex items-center gap-1">' +
+                        '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+                        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+                        '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+                        '</svg>' +
+                        '</button>' +
+                        '</div>' +
+                        '<div class="text-base sm:text-lg break-words">' + sentence.display + '</div>';
                     sentenceList.appendChild(div);
                 });
             } else {
