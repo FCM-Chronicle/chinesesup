@@ -1,0 +1,202 @@
+import React, { useState } from 'react';
+import { Volume2, RotateCcw } from 'lucide-react';
+
+const ChineseListeningPractice = () => {
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [currentSequence, setCurrentSequence] = useState([]);
+  const [showPractice, setShowPractice] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [timeouts, setTimeouts] = useState([]);
+  const [intervalSeconds, setIntervalSeconds] = useState(15);
+
+  const sentences = [
+    { display: "xiànzài jǐ diǎn", speak: "现在几点" },
+    { display: "liǎngdiǎn èrshí fēn", speak: "两点二十分" },
+    { display: "nĭ jĭ diăn huí jiā", speak: "你几点回家" },
+    { display: "wǔ diǎn huí jiā", speak: "五点回家" },
+    { display: "你喜欢做什么？", speak: "你喜欢做什么？" },
+    { display: "nĭ xĭhuan zuò shénme", speak: "你喜欢做什么" },
+    { display: "我喜欢唱歌。", speak: "我喜欢唱歌。" },
+    { display: "wŏ xĭhuan chànggē", speak: "我喜欢唱歌" },
+    { display: "你将来想当什么？", speak: "你将来想当什么？" },
+    { display: "nǐ jiānglái xiǎng dāng shénme", speak: "你将来想当什么" },
+    { display: "我想当歌手。", speak: "我想当歌手。" },
+    { display: "wŏ xiǎng dāng gēshǒu", speak: "我想当歌手" },
+    { display: "nĭ huì yóuyŏng ma", speak: "你会游泳吗" },
+    { display: "wŏ huì yóuyŏng", speak: "我会游泳" },
+    { display: "zhēnbàng！jiāojiao wǒ ba", speak: "真棒！教教我吧" },
+    { display: "méi wèntí!", speak: "没问题！" }
+  ];
+
+  const speak = (text) => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'zh-CN';
+    utterance.rate = 0.6;
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const playAllSequence = () => {
+    setIsSubmitted(false);
+    setIsPlaying(true);
+    
+    const shuffled = [...sentences]
+      .map((item, index) => ({ ...item, originalIndex: index }))
+      .sort(() => Math.random() - 0.5);
+    
+    const newSequence = shuffled.map(item => item.originalIndex);
+    setCurrentSequence(newSequence);
+    
+    const newTimeouts = [];
+    shuffled.forEach((item, idx) => {
+      const timeout = setTimeout(() => {
+        speak(item.speak);
+      }, idx * intervalSeconds * 1000);
+      newTimeouts.push(timeout);
+    });
+    setTimeouts(newTimeouts);
+  };
+
+  const stopPlaying = () => {
+    timeouts.forEach(timeout => clearTimeout(timeout));
+    setTimeouts([]);
+    window.speechSynthesis.cancel();
+    setIsPlaying(false);
+  };
+
+  const handleSubmit = () => {
+    stopPlaying();
+    setIsSubmitted(true);
+  };
+
+  const reset = () => {
+    stopPlaying();
+    setIsSubmitted(false);
+    setCurrentSequence([]);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-red-50 to-yellow-50 p-8">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-4xl font-bold text-center mb-2 text-red-700">
+          中文听力练习
+        </h1>
+        <p className="text-center text-gray-600 mb-8">중국어 듣기 연습</p>
+
+        <div className="bg-white rounded-lg shadow-lg p-8 mb-6">
+          <div className="mb-6">
+            <label className="block text-gray-700 font-semibold mb-2">
+              문장 간격 (초):
+            </label>
+            <input
+              type="number"
+              min="1"
+              max="60"
+              value={intervalSeconds}
+              onChange={(e) => setIntervalSeconds(Math.max(1, parseInt(e.target.value) || 1))}
+              disabled={isPlaying}
+              className="w-full border-2 border-gray-300 rounded-lg px-4 py-2 text-lg focus:border-red-500 focus:outline-none disabled:bg-gray-100"
+            />
+          </div>
+
+          <div className="flex gap-4 mb-6">
+            <button
+              onClick={playAllSequence}
+              disabled={isPlaying}
+              className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition"
+            >
+              <Volume2 size={20} />
+              듣기 시작 (전체 16문장)
+            </button>
+            {isPlaying && (
+              <button
+                onClick={stopPlaying}
+                className="flex-1 bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-lg transition"
+              >
+                듣기 멈추기
+              </button>
+            )}
+            <button
+              onClick={() => setShowPractice(!showPractice)}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition"
+            >
+              {showPractice ? '연습 닫기' : '연습하기'}
+            </button>
+            <button
+              onClick={reset}
+              className="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition"
+            >
+              <RotateCcw size={20} />
+              다시하기
+            </button>
+          </div>
+
+          {currentSequence.length > 0 && !isSubmitted && (
+            <div className="text-center">
+              <p className="text-lg text-gray-600 mb-4">듣기가 끝났나요?</p>
+              <button
+                onClick={handleSubmit}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg transition"
+              >
+                제출
+              </button>
+            </div>
+          )}
+
+          {isSubmitted && (
+            <div className="bg-blue-50 rounded-lg p-6">
+              <h3 className="text-2xl font-semibold text-blue-800 mb-6 text-center">정답 (읽은 순서)</h3>
+              <div className="space-y-3">
+                {currentSequence.map((sentenceIndex, index) => (
+                  <div key={index} className="bg-white rounded-lg p-5 shadow">
+                    <div className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <div className="text-gray-500 text-sm mb-1">
+                          {index + 1}번째
+                        </div>
+                        <div className="text-2xl font-medium">
+                          {sentences[sentenceIndex].display}
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => speak(sentences[sentenceIndex].speak)}
+                        className="ml-4 text-red-600 hover:text-red-700 p-2"
+                      >
+                        <Volume2 size={24} />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {showPractice && (
+          <div className="bg-white rounded-lg shadow-lg p-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-4">전체 문장 목록</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {sentences.map((sentence, index) => (
+                <div key={index} className="border-2 border-gray-200 rounded-lg p-4 hover:border-red-300 transition">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm font-semibold text-gray-500">#{index + 1}</span>
+                    <button
+                      onClick={() => speak(sentence.speak)}
+                      className="text-red-600 hover:text-red-700 flex items-center gap-1"
+                    >
+                      <Volume2 size={18} />
+                    </button>
+                  </div>
+                  <div className="text-lg">
+                    {sentence.display}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default ChineseListeningPractice;
